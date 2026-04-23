@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+1. 캔버스와 UI
+화면 중앙에 적절한 크기(예: 800x600)의 게임 캔버스를 배치해 줘.
+화면 상단에는 현재 남은 **생명(기본값: 3)**을 표시해 줘.
+2. 블록 (벽돌) 구성 및 배치 로직
+블록은 5행 × 8열로 총 40개를 배치해 줘.
+블록의 색상은 6가지(연한 빨강, 연한 주황, 연한 노랑, 연한 파랑, 연한 녹색, 연한 보라) 중 하나를 사용해.
+[중요] 테스트를 위해 전체 블록 40개 중 **정확히 30%(12개)는 '연한 빨강색'**으로 구성하고, 나머지 28개는 남은 5가지 색상 중에서 랜덤으로 배정한 뒤 전체 블록의 위치를 무작위로 섞어(Shuffle) 배치해.
+3. 패들과 공의 조작
+PC 버전 기준이므로 마우스 조작은 제외하고, 오직 좌/우 방향키로만 패들이 움직이게 해 줘.
+방향키를 누르고 있을 때 패들이 끊기지 않고 부드럽고 자연스럽게 이동하도록 requestAnimationFrame을 활용한 상태 기반 이동 로직을 구현해 줘.
+공은 벽, 패들, 블록에 부딪힐 때 정확한 각도로 튕겨야 해.
+4. 실패 조건 (생명 감소 및 게임 오버)
+공이 패들을 놓쳐 캔버스 하단으로 떨어지면 생명이 1 감소하고, 공과 패들의 위치를 초기화한 뒤 다시 시작해.
+생명이 0이 되면 게임 루프를 멈추고 화면 중앙에 **"게임 미션 실패"**라는 텍스트를 크게 띄워 줘. (실패 시에는 플레이 시간을 측정하거나 화면에 표시하지 마.)
+5. 승리 조건 (게임 종료)
+벽돌깨기를 끝까지 하려면 시간이 오래 걸리므로, '연한 빨강색' 블록을 3개 파괴하는 즉시 게임을 멈추고 승리 처리해 줘.
+화면 중앙에 "미션 성공!" 등의 메시지와 함께 클리어까지 걸린 시간을 띄워 주면 좋아.
 
-## Getting Started
+공의 속도를 조금만 줄여줬으면 좋겠어
+공과 벽돌 사이의 간격도 조금 더 키워줘
 
-First, run the development server:
+게임 시작전 메인벽돌깨기 페이지의 제목을  'INU 벽돌깨기'로 설정해줘
+제목위에 (inu)사진을 중앙에 배치해줘
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+게임 화면 상단 한쪽에 게임을 멈출 수 있는 '일시정지(Pause)' 버튼을 만들어 줘.
+게임 도중 '일시정지' 버튼을 클릭하면 캔버스의 애니메이션이 멈추고, 화면 중앙에  '다시 시작' 버튼과 '게임 종료' 버튼이 나타나야 해.
+'게임 종료' 버튼을 누르면 게임이 완전히 종료되고 메인 화면으로 돌아가게 해 줘.
+'다시 시작' 버튼을 클릭하면 기존 게임 진행 상황을 초기화하고, 플레이어가 자신의 이름을 입력할 수 있는 초기화면으로 이동하게 만들어 줘.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+게임 시작전 start game있는 상자의 크기를 줄여줘(게임 시작후 벽돌깨기 화면의 크기는 줄이지마) inu 벽돌깨기와 이전에 올린 사진의 크기를 키워줘
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+이전에 올린 사진의 크기를 더 키워줘 자연스럽게 밑에 영역을 줄여주고 게임시작후의 모습은 건들지마
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+게임시작 전 화면이 구글 기준(100%)전부 담기게 조금씩 줄여줘	
 
-## Learn More
+게임 시작후 화면도 구글 화면 기준 100%로 다들어오게 바꿔줘
 
-To learn more about Next.js, take a look at the following resources:
+게임 시작전 우측 화단에 과목명:AI코딩을활용한창의적앱개발 학과:신소재공학과 학번:202301378 이름:노현우 를 고정시켜줘
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+게임 시작 전 화면을 포함하여 우측 하단에 다음 사항 텍스트가 항상 고정되어 보이도록 만들어 줘.
+게임 요소나 배경에 글씨가 묻히지 않도록 디자인해 줘.
+표시할 내용으로는
+과목명: AI코딩을활용한창의적앱개발
+학과: 신소재공학과
+학번: 202301378
+이름: 노현우
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+배경화면과 글자색 대비를 강하게 할 수있는 pause버튼을 우측 상단에 만들어줘
 
-## Deploy on Vercel
+게임을 처음 시작하거나 다시 시작할 때 공이 바로 움직이지 않도록 해 줘.
+대신, 캔버스 정중앙에 크고 굵은 글씨로 3, 2, 1, 게임 시작! 순서로 1초마다 텍스트가 바뀌는 카운트다운 애니메이션을 구현해 줘.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+캔버스의 좌측 상단에는 연한 빨강 블록을 깰 때마다 숫자가 올라가는 '목표 파괴: 0 / 3' 텍스트를 표시해 줘. (연한 빨강 블록이 하나 깨질 때마다 실시간으로 숫자가 1, 2, 3으로 업데이트되어야 해.)
+캔버스의 우측 상단에는 남은 **'생명: 3'**을 표시해 줘.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+공이 하단으로 떨어지면 생명이 1 감소하며, 0이 되면 시간 측정 없이 화면 중앙에 게임 미션 실패 텍스트를 띄워 줘.
+다른 색상의 블록은 파괴해도 게임이 종료되지 않아. 오직 '연한 빨강색' 블록이 파괴될 때만 좌측 상단의 카운트가 올라가고, 이 카운트가 정확히 3이 되는 순간 즉시 게임을 멈추고 승리 처리해 줘. 승리 시 클리어까지 걸린 시간을 화면에 표시해.
+
+게임이 시작되면 ‘Hyper_Speed_Run.mp3’ 파일을 배경 음악으로 사용하고 볼륨이 너무 크지 않도록 설정
+
+공이 블록에 충돌하면 효과음 출력하도록 해
+
+https://docs.google.com/spreadsheets/d/1lRdFGQA5hhsSz06Wf5Nint0-Rd4949CTmgoC3AHaCwE/edit?usp=sharing
+벽돌깨기게임이 성공적으로 완료되었을 때 사용자 이름과 성공 시간을 위 링크에 저장하는 스크립트 코드를 만들어줘
+timestamp finish time은 시간이 기록되도록 하고 name에는 유저이름이 기록되도록 해줘
+
+게임 실패시 구글 시트에 저장이 안되도록 해줘
+
+https://script.google.com/macros/s/AKfycbyXuYuINM2hJd9srF4imEpaJCaULARt5fqyFR5ALsKh7UMPZkmWdCDe85Vg0B8OIfHp/exec
+웹앱 URL을 이용해서 게임 정보가 저장되도록 기능을 수정해줘
+
+타이머: 캔버스 상단 중앙에 '시간: 00:00' 형식으로 표시해 줘. 카운트다운이 끝나고 "게임 시작!"이 사라지는 순간부터 측정을 시작하고, 미션 성공 또는 실패 시 즉시 멈춰야 해.
+기록 표시: 미션 성공 시, 화면 중앙에 "미션 성공!" 메시지와 함께 최종 소요 시간(예: 01:25)을 크게 표시해 줘.
+게임이 미션이 성공하면 완료시간을 구글시트에 저장하고 게임이 끝난후 완료시간이 빠른 Top3 나오도록 구성
+
+https://script.google.com/macros/s/AKfycbylyRx_VqhhvQng7hypJONafOH5NcDwh0yidBh3sT_nH_VxI76ja1fwnyjP04979l35/exec
+로 적용하고 위 웹앱 URL을 .env.local 파일에 저장하고 연동해줘
+
+게임이 미션이 성공하면 완료시간을 구글시트에 저장하고 게임이 끝난후 완료시간이 빠른 Top3 나오도록 구성
+
+pause 버튼이 시간과 겹치지 않게 우측으로 약간 이동시켜줘
